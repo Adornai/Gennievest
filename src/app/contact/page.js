@@ -40,9 +40,8 @@ function ContactFormContent() {
 
   // Builds a pre-filled WhatsApp message so users can also send immediately
   const whatsappText = encodeURIComponent(
-    `Hello Gennievest Properties,\nName: ${formData.fullName || "Prospective Client"}\nInterest: ${formData.interest}\nBudget: ${formData.budget}\nPreferred Location: ${formData.location}\nNotes: ${formData.notes}`
+    "Hello 👋 Gennievest Properties.\nI'm interested in your properties. Could you please share more information?\n\nThank you."
   );
-
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
       {/* Left Contact Information */}
@@ -82,7 +81,7 @@ function ContactFormContent() {
               <div>
                 <dt className="font-bold text-emerald-dark">Operating Markets</dt>
                 <dd className="mt-0.5 font-semibold text-ink-muted">
-                  Enugu &amp; Asaba, Nigeria
+                   Nigeria
                 </dd>
               </div>
             </div>

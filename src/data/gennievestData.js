@@ -6,7 +6,7 @@ export const companyInfo = {
   domain: "Gennievest.com",
   phone: "+234 813 135 0684", // Replace with verified official line
   whatsapp: "+234 813 135 0684",  // Replace with verified WhatsApp number
-  email: "info@Gennievest.com",
+  email: "info@gennievest.com",
   offices: ["Enugu, Nigeria", "Asaba, Delta State, Nigeria"],
 };
 
