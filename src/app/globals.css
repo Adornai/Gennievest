@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light Mode Tokens (Warm Ivory & Deep Emerald) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface-page: #F7F4EA;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #EDE7D5;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+
+  --text-primary: #043E2D;
+  --text-body: #13261F;
+  --text-muted: #425951;
+
+  --accent-emerald: #075B43;
+  --accent-emerald-deep: #032B20;
+  --accent-badge-bg: #E3F1EC;
+
+  --accent-gold: #C6A15B;
+  --accent-gold-light: #D8B979;
+  --accent-gold-text: #9E7C3B;
+
+  --border-subtle: rgba(198, 161, 91, 0.35);
+  --shadow-tint: 0 14px 34px -8px rgba(4, 62, 45, 0.18), 0 4px 12px -2px rgba(4, 62, 45, 0.10);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Impressive Luxury Nocturnal Emerald Dark Mode */
+.dark {
+  --surface-page: #031B14;
+  --surface-card: #06291F;
+  --surface-subtle: #0A382B;
+  --surface-glass: rgba(6, 41, 31, 0.85);
+
+  --text-primary: #F7F4EA;
+  --text-body: #E4ECE8;
+  --text-muted: #9EB8AE;
+
+  --accent-emerald: #0D7A5B;
+  --accent-emerald-deep: #02140E;
+  --accent-badge-bg: rgba(13, 122, 91, 0.25);
+
+  --accent-gold: #D6B46C;
+  --accent-gold-light: #E5C887;
+  --accent-gold-text: #D6B46C;
+
+  --border-subtle: rgba(214, 180, 108, 0.24);
+  --shadow-tint: 0 18px 40px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(214, 180, 108, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ivory: var(--surface-page);
+  --color-surface: var(--surface-card);
+  --color-ivory-dark: var(--surface-subtle);
+
+  --color-emerald-dark: var(--text-primary);
+  --color-ink: var(--text-body);
+  --color-ink-muted: var(--text-muted);
+
+  --color-emerald-brand: var(--accent-emerald);
+  --color-emerald-950: var(--accent-emerald-deep);
+  --color-emerald-100: var(--accent-badge-bg);
+
+  --color-champagne: var(--accent-gold);
+  --color-champagne-light: var(--accent-gold-light);
+  --color-champagne-dark: var(--accent-gold-text);
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--surface-page);
+    color: var(--text-body);
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Eased multi-stop gradients */
+.bg-emerald-eased {
+  background: linear-gradient(
+    115deg,
+    #021711 0%,
+    #032B20 28%,
+    #054936 56%,
+    #075B43 82%,
+    #0A7557 100%
+  );
+}
+
+.dark .bg-emerald-eased {
+  background: linear-gradient(
+    115deg,
+    #010E0A 0%,
+    #021A13 32%,
+    #042E22 65%,
+    #074735 100%
+  );
+}
+
+.bg-hero-scrim-eased {
+  background: linear-gradient(
+    90deg,
+    rgba(2, 23, 17, 0.98) 0%,
+    rgba(4, 62, 45, 0.92) 36%,
+    rgba(7, 91, 67, 0.65) 66%,
+    rgba(7, 91, 67, 0.20) 100%
+  );
+}
+
+.dark .bg-hero-scrim-eased {
+  background: linear-gradient(
+    90deg,
+    rgba(1, 14, 10, 0.98) 0%,
+    rgba(3, 27, 20, 0.94) 40%,
+    rgba(6, 41, 31, 0.72) 70%,
+    rgba(3, 27, 20, 0.35) 100%
+  );
+}
+
+.numeric-slashed {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.shadow-emerald-tint {
+  box-shadow: var(--shadow-tint);
+}
+
+.shadow-gold-tint {
+  box-shadow: 0 10px 26px -6px rgba(198, 161, 91, 0.38);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+/* Keep light cream text readable on dark emerald backgrounds in Dark Mode */
+.dark footer,
+.dark .bg-emerald-eased {
+  --color-ivory: #f7f4ea;
+  --color-ink-muted: #d6e2dc;
 }
