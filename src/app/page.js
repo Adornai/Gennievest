@@ -257,9 +257,7 @@ export default function HomePage() {
               property owners.&rdquo;
             </p>
             <div className="mt-6 border-t border-champagne/30 pt-5 text-sm font-semibold text-ink-muted">
-              Operating across strategic Nigerian growth corridors including{" "}
-              <span className="font-bold text-emerald-dark">Enugu</span> and{" "}
-              <span className="font-bold text-emerald-dark">Asaba</span>.
+              Operating across strategic <span className="font-bold text-emerald-dark">Nigerian</span> growth corridors including{" "}
             </div>
           </div>
         </div>
