@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://Gennievest.com"),
+  metadataBase: new URL("https://www.gennievest.com"),
   title: {
     default: "Gennievest Properties | Beyond Properties, We Build Legacies.",
     template: "%s | Gennievest Properties",
@@ -24,20 +24,11 @@ export const metadata = {
   description:
     "Gennievest Properties Company Limited connects individuals, families, and investors with verified land, residential homes, and strategic real estate investments in Enugu and Asaba, Nigeria.",
   applicationName: "Gennievest Properties",
-  icons: {
-    icon: [
-      { url: "/images/logo.png", type: "image/png" },
-    ],
-    shortcut: ["/images/logo.png"],
-    apple: [
-      { url: "/images/logo.png", type: "image/png" },
-    ],
-  },
   openGraph: {
     title: "Gennievest Properties Company Limited",
     description:
       "Beyond Properties, We Build Legacies. Verified real estate opportunities and transparent property advisory in Nigeria.",
-    url: "https://Gennievest.com",
+    url: "https://www.gennievest.com",
     siteName: "Gennievest Properties",
     images: [
       {
@@ -64,7 +55,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: companyInfo.name,
-    url: "https://Gennievest.com",
+    url: "https://www.gennievest.com",
     slogan: companyInfo.slogan,
     telephone: companyInfo.phone,
     email: companyInfo.email,
@@ -90,6 +81,7 @@ export default function RootLayout({ children }) {
       className={`${jakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
       <head>
+        <meta name="apple-mobile-web-app-title" content="Gennievest" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-svh bg-ivory font-sans text-ink selection:bg-champagne selection:text-emerald-950">
